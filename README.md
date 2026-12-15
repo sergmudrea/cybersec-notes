@@ -6,7 +6,7 @@
 
 | Трек | Файл | О чём |
 |---|---|---|
-| **GICSP** | [notes/gicsp.md](notes/gicsp.md) | OT/ICS: Purdue, протоколы, IEC 62443, NIST 800-82, инциденты |
+| **GICSP** ⭐ | [notes/gicsp.md](notes/gicsp.md) | OT/ICS — **флагман**: все 10 official objectives GIAC, Purdue/зоны, протоколы+порты, IEC 62443 (FR/SL), NIST 800-82, разбор инцидентов, стратегия open-book + лаб |
 | **OSCP** | [notes/oscp.md](notes/oscp.md) | Методология пентеста, энумерация, веб, privesc, Active Directory, пивотинг, отчёт |
 | **AI Security** | [notes/ai.md](notes/ai.md) | OWASP LLM Top 10, MITRE ATLAS, prompt injection, защита |
 | **Bug Bounty** | [notes/bb.md](notes/bb.md) | Recon, IDOR/BOLA, SSRF, XSS, цепочки багов, API, отчёт |
@@ -15,9 +15,23 @@
 | **Purple Team** | [notes/purple.md](notes/purple.md) | ATT&CK, Atomic Red Team, Caldera, Sysmon, Sigma, покрытие детектов |
 | **Reverse Engineering** | [notes/re.md](notes/re.md) | PE/ELF, Ghidra, x64dbg, Frida, анализ малвари, анти-анализ |
 
+## Практические лабы
+
+Теория закрывает понимание и MCQ. Навык (и hands-on части экзаменов вроде GICSP CyberLive) ставится в стенде.
+
+| Лаб | Файл | О чём |
+|---|---|---|
+| **OT/ICS домашний стенд** | [labs/ot-ics-home-lab.md](labs/ot-ics-home-lab.md) | Виртуальный ICS-стенд (OpenPLC + модель процесса + Wireshark + Modbus + сегментация + IDS), 7 заданий с критериями и затухающими подсказками. **Железо не нужно.** |
+
+Для IT/наступательных треков навык ставится на внешних санкционированных площадках (HTB, PortSwigger Web Security Academy, Proving Grounds) — репо даёт путь и чеклист, цели у них.
+
+## Статус и план
+
+**GICSP ⭐ — эталонный (флагманский) трек:** глубоко расписан, замаплен на официальные objectives, снабжён лабом. Остальные 7 треков будут доведены до этого же стандарта по тому же шаблону (глубокий конспект → мапинг на objectives → практический слой/ссылки на площадки).
+
 ## Как пользоваться
 
-Каждый конспект самодостаточен: теория → ключевые таблицы → мини-чеклист в конце.
+Каждый конспект самодостаточен: теория → ключевые таблицы → мини-чеклист в конце. Флагманский GICSP построен по карте официальных objectives GIAC.
 
 ## Интерактивный тренажёр
 
