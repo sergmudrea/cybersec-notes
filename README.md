@@ -8,12 +8,12 @@
 |---|---|---|
 | **GICSP** ⭐ | [notes/gicsp.md](notes/gicsp.md) | OT/ICS — **флагман**: все 10 official objectives GIAC, Purdue/зоны, протоколы+порты, IEC 62443 (FR/SL), NIST 800-82, разбор инцидентов, стратегия open-book + лаб |
 | **OSCP / OSCP+** ⭐ | [notes/oscp.md](notes/oscp.md) | **Флагман**: актуальный формат (24ч, AD assumed-breach, баллы, bonus убраны), методология, энумерация, web, privesc Lin/Win, глубокий AD, пивотинг, рубрика отчёта, стратегия дня |
-| **AI Security** | [notes/ai.md](notes/ai.md) | OWASP LLM Top 10, MITRE ATLAS, prompt injection, защита |
-| **Bug Bounty** | [notes/bb.md](notes/bb.md) | Recon, IDOR/BOLA, SSRF, XSS, цепочки багов, API, отчёт |
-| **OSED** | [notes/osed.md](notes/osed.md) | Windows exploit dev (концептуально): стек, SEH, защиты, ROP |
-| **OSINT** | [notes/osint.md](notes/osint.md) | Footprinting, Shodan/Censys, dorking, метаданные, этика |
-| **Purple Team** | [notes/purple.md](notes/purple.md) | ATT&CK, Atomic Red Team, Caldera, Sysmon, Sigma, покрытие детектов |
-| **Reverse Engineering** | [notes/re.md](notes/re.md) | PE/ELF, Ghidra, x64dbg, Frida, анализ малвари, анти-анализ |
+| **AI Security** ⭐ | [notes/ai.md](notes/ai.md) | OWASP LLM Top 10 **2025**, MITRE ATLAS, NIST AI RMF, защитная архитектура LLM-приложений, red-team методология, практика |
+| **Bug Bounty** ⭐ | [notes/bb.md](notes/bb.md) | Recon, OWASP Web+API Top 10, IDOR/SSRF/XSS/SQLi/SSTI, цепочки impact, методология, рубрика отчёта, PortSwigger-практика |
+| **OSED** ⭐ | [notes/osed.md](notes/osed.md) | Windows exploit dev (концептуально): формат EXP-301, стек/SEH, обход DEP/ASLR, ROP, egghunter, реверс под уязвимость |
+| **OSINT** ⭐ | [notes/osint.md](notes/osint.md) | Процесс+OPSEC, инфраструктура, dorking, люди/соцсети, геолокация, метаданные, корп-recon, этика/закон, практика |
+| **Purple Team** ⭐ | [notes/purple.md](notes/purple.md) | Цикл purple, ATT&CK, Atomic/Caldera, телеметрия+Sigma детект-инжиниринг, покрытие (Navigator/DeTT&CT), метрики |
+| **Reverse Engineering** ⭐ | [notes/re.md](notes/re.md) | PE/ELF, статика/динамика, Ghidra/x64dbg/Frida/capa/YARA, анти-анализ+распаковка, workflow анализа малвари (в ВМ) |
 
 ## Практические лабы
 
@@ -28,7 +28,9 @@
 
 ## Статус и план
 
-**Флагманские (эталонные) треки:** **GICSP ⭐** и **OSCP/OSCP+ ⭐** — глубоко расписаны, замаплены на актуальный формат/objectives, снабжены практическим слоем (стенд / practice-path). Остальные 6 треков (AI Security, Bug Bounty, OSED, OSINT, Purple Team, RE) будут доведены до этого же стандарта по тому же шаблону (глубокий конспект → мапинг на реальный формат → практика/ссылки на площадки).
+**Все 8 треков доведены до эталона ⭐** — глубокие конспекты, замапленные на актуальные форматы/рамки (official objectives GIAC, текущий экзамен OSCP+, OWASP LLM Top 10 2025, OWASP Web/API Top 10, ATT&CK/ATLAS/NIST), с практическим слоем в каждом (стенд, practice-path или встроенный раздел «Практика» с маршрутом по санкционированным площадкам).
+
+Актуальность: разделы с быстро меняющимися рамками (особенно **AI Security**) помечены указанием версии и ссылкой на первоисточник — сверяться перед работой.
 
 ## Как пользоваться
 
