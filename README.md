@@ -7,7 +7,7 @@
 | Трек | Файл | О чём |
 |---|---|---|
 | **GICSP** ⭐ | [notes/gicsp.md](notes/gicsp.md) | OT/ICS — **флагман**: все 10 official objectives GIAC, Purdue/зоны, протоколы+порты, IEC 62443 (FR/SL), NIST 800-82, разбор инцидентов, стратегия open-book + лаб |
-| **OSCP** | [notes/oscp.md](notes/oscp.md) | Методология пентеста, энумерация, веб, privesc, Active Directory, пивотинг, отчёт |
+| **OSCP / OSCP+** ⭐ | [notes/oscp.md](notes/oscp.md) | **Флагман**: актуальный формат (24ч, AD assumed-breach, баллы, bonus убраны), методология, энумерация, web, privesc Lin/Win, глубокий AD, пивотинг, рубрика отчёта, стратегия дня |
 | **AI Security** | [notes/ai.md](notes/ai.md) | OWASP LLM Top 10, MITRE ATLAS, prompt injection, защита |
 | **Bug Bounty** | [notes/bb.md](notes/bb.md) | Recon, IDOR/BOLA, SSRF, XSS, цепочки багов, API, отчёт |
 | **OSED** | [notes/osed.md](notes/osed.md) | Windows exploit dev (концептуально): стек, SEH, защиты, ROP |
@@ -22,12 +22,13 @@
 | Лаб | Файл | О чём |
 |---|---|---|
 | **OT/ICS домашний стенд** | [labs/ot-ics-home-lab.md](labs/ot-ics-home-lab.md) | Виртуальный ICS-стенд (OpenPLC + модель процесса + Wireshark + Modbus + сегментация + IDS), 7 заданий с критериями и затухающими подсказками. **Железо не нужно.** |
+| **OSCP practice-path** | [labs/oscp-practice-path.md](labs/oscp-practice-path.md) | Маршрут подготовки по фазам (методология → privesc → AD → пивотинг → симуляция экзамена) с мапингом на конспект. Цели — на внешних санкционированных площадках. |
 
 Для IT/наступательных треков навык ставится на внешних санкционированных площадках (HTB, PortSwigger Web Security Academy, Proving Grounds) — репо даёт путь и чеклист, цели у них.
 
 ## Статус и план
 
-**GICSP ⭐ — эталонный (флагманский) трек:** глубоко расписан, замаплен на официальные objectives, снабжён лабом. Остальные 7 треков будут доведены до этого же стандарта по тому же шаблону (глубокий конспект → мапинг на objectives → практический слой/ссылки на площадки).
+**Флагманские (эталонные) треки:** **GICSP ⭐** и **OSCP/OSCP+ ⭐** — глубоко расписаны, замаплены на актуальный формат/objectives, снабжены практическим слоем (стенд / practice-path). Остальные 6 треков (AI Security, Bug Bounty, OSED, OSINT, Purple Team, RE) будут доведены до этого же стандарта по тому же шаблону (глубокий конспект → мапинг на реальный формат → практика/ссылки на площадки).
 
 ## Как пользоваться
 
