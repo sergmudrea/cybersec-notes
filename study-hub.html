@@ -187,81 +187,28 @@
   .notes-doc th,.notes-doc td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
   .notes-doc th{background:var(--panel2);color:var(--txt)}
   .notes-doc a{color:var(--accent)}
+  header{position:relative}
+  .langbtn{position:absolute;top:0;right:0;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:12px;padding:5px 12px;border-radius:7px;cursor:pointer;z-index:5}
+  .langbtn:hover{color:var(--txt);border-color:var(--accent)}
 </style>
 </head>
 <body class="gicsp">
 <div class="wrap">
 <header>
-  <div class="kicker">OT Security × Offensive — self-study</div>
-  <h1>GICSP × OSCP — тренажёр</h1>
-  <p>Уроки с теорией, шпаргалки, банк вопросов и флешкарты. Прогресс сохраняется в браузере.</p>
+  <div class="kicker" id="h-kicker">OT Security × Offensive — self-study</div>
+  <button id="langbtn" class="langbtn" onclick="toggleLang()">EN</button>
+  <h1 id="h-title">GICSP × OSCP — тренажёр</h1>
+  <p id="h-sub">Уроки с теорией, шпаргалки, банк вопросов и флешкарты. Прогресс сохраняется в браузере.</p>
   <div class="bar"><i id="globalbar"></i></div>
-  <div class="barlabel"><span>Общий прогресс (уроки + план)</span><span id="globalpct">0%</span></div>
+  <div class="barlabel"><span id="h-barlabel">Общий прогресс (уроки + план)</span><span id="globalpct">0%</span></div>
 </header>
 
-<div class="tracks">
-  <div class="track on" data-t="gicsp" onclick="setTrack('gicsp')">
-    <span class="pct" id="pct-gicsp">0%</span>
-    <div class="tag"><span class="dot">●</span> GIAC · defensive</div>
-    <h2>GICSP</h2>
-    <p>Industrial Cyber Security Professional. Безопасность АСУ ТП на всём жизненном цикле.</p>
-    <div class="mini">82 вопроса · 3 ч · 71% · open-book</div>
-  </div>
-  <div class="track" data-t="oscp" onclick="setTrack('oscp')">
-    <span class="pct" id="pct-oscp">0%</span>
-    <div class="tag"><span class="dot">●</span> OffSec · offensive</div>
-    <h2>OSCP / OSCP+</h2>
-    <p>Offensive Security Certified Professional. Практический пентест, 24-часовой экзамен.</p>
-    <div class="mini">100 баллов · 70 проходной · 23ч45м + отчёт</div>
-  </div>
-  <div class="track" data-t="ai" onclick="setTrack('ai')">
-    <span class="pct" id="pct-ai">0%</span>
-    <div class="tag"><span class="dot">●</span> AI security · офенс/дефенс</div>
-    <h2>ИИ: офенс / дефенс</h2>
-    <p>Атаки на LLM/ML-системы и их защита. OWASP LLM Top 10 и MITRE ATLAS.</p>
-    <div class="mini">offense + defense · prompt injection · агенты</div>
-  </div>
-  <div class="track" data-t="bb" onclick="setTrack('bb')">
-    <span class="pct" id="pct-bb">0%</span>
-    <div class="tag"><span class="dot">●</span> Bug Bounty · web</div>
-    <h2>Bug Bounty</h2>
-    <p>Охота за уязвимостями в авторизованных программах: recon, веб-баги, impact, отчёт.</p>
-    <div class="mini">IDOR · access control · header injection · recon</div>
-  </div>
-  <div class="track" data-t="osed" onclick="setTrack('osed')">
-    <span class="pct" id="pct-osed">0%</span>
-    <div class="tag"><span class="dot">●</span> OffSec · exploit dev</div>
-    <h2>OSED</h2>
-    <p>Разработка эксплойтов под Windows: переполнения, SEH, ROP, обход DEP/ASLR.</p>
-    <div class="mini">x86 · WinDbg · shellcode · ROP</div>
-  </div>
-  <div class="track" data-t="osint" onclick="setTrack('osint')">
-    <span class="pct" id="pct-osint">0%</span>
-    <div class="tag"><span class="dot">●</span> OSINT · recon</div>
-    <h2>OSINT</h2>
-    <p>Разведка по открытым источникам: footprinting, dorking, инфраструктура, этика.</p>
-    <div class="mini">dorks · Shodan · метаданные · OPSEC</div>
-  </div>
-  <div class="track" data-t="purple" onclick="setTrack('purple')">
-    <span class="pct" id="pct-purple">0%</span>
-    <div class="tag"><span class="dot">●</span> Purple Team · detect</div>
-    <h2>Purple Team</h2>
-    <p>Red + Blue вместе: эмуляция TTP, инженерия детектов, измерение покрытия.</p>
-    <div class="mini">ATT&CK · Atomic · Sigma · Sysmon</div>
-  </div>
-  <div class="track" data-t="re" onclick="setTrack('re')">
-    <span class="pct" id="pct-re">0%</span>
-    <div class="tag"><span class="dot">●</span> Reverse Eng · binary</div>
-    <h2>Reverse Engineering</h2>
-    <p>Разбор бинарей и малвари: static/dynamic, Ghidra, распаковка, mobile RE.</p>
-    <div class="mini">Ghidra · x64dbg · Frida · PE/ELF</div>
-  </div>
-</div>
+<div class="tracks" id="tracks"></div>
 
 <nav class="sub" id="subnav"></nav>
 <div id="content" class="panel"></div>
 
-<div class="foot">Форматы экзаменов — на дату сборки, декабрь 2026; сверяй на giac.org / offsec.com. Вопросы авторские, не из реального экзамена. GICSP и ИИ — полные уроки; OSCP — краткие описания + шпаргалки (полные уроки следующим заходом). Банки вопросов растут батчами.</div>
+<div class="foot" id="h-foot">Форматы экзаменов — на дату сборки, декабрь 2026; сверяй на giac.org / offsec.com. Вопросы авторские, не из реального экзамена. GICSP и ИИ — полные уроки; OSCP — краткие описания + шпаргалки (полные уроки следующим заходом). Банки вопросов растут батчами.</div>
 </div>
 
 <script>
@@ -1698,6 +1645,21 @@ const NOTES = {"gicsp": "<blockquote>\n<p>GICSP (Global Industrial Cyber Securit
 const TABS=[["overview","Обзор"],["lessons","Уроки"],["cheats","Шпаргалки"],["quiz","Тест"],["exam","Экзамен"],["cards","Карты"],["roadmap","План"],["resources","Доп. материалы"]];
 let track="gicsp", tab="overview";
 const TRACKS=["gicsp","oscp","ai","bb","osed","osint","purple","re"];
+
+let lang=(function(){try{return localStorage.getItem('lang')||'ru'}catch(e){return 'ru'}})();
+const DATA_EN={};
+const NOTES_EN={};
+const UI={"ru": {"kicker": "OT Security × Offensive — самообучение", "appTitle": "GICSP × OSCP — тренажёр", "appSub": "Уроки с теорией, шпаргалки, банк вопросов и флешкарты. Прогресс сохраняется в браузере.", "globalProgress": "Общий прогресс (уроки + план)", "foot": "Форматы экзаменов — на дату сборки, декабрь 2026; сверяй на giac.org / offsec.com. Вопросы авторские, не из реального экзамена. Банки вопросов растут батчами. Перевод EN раскатывается по трекам.", "tab_overview": "Обзор", "tab_lessons": "Уроки", "tab_cheats": "Шпаргалки", "tab_quiz": "Тест", "tab_exam": "Экзамен", "tab_cards": "Карты", "tab_roadmap": "План", "tab_resources": "Доп. материалы", "examFormat": "Формат экзамена", "domainTextbook": "Учебник по доменам", "domainsBrief": "Домены (кратко)", "reset": "сбросить", "fullNotes": "Полный конспект", "myNotes": "мой конспект", "remember": "Запомнить", "lessonSoon": "Подробный урок по этому домену — следующим заходом. Пока смотри вкладку «Шпаргалки» и ресурсы.", "markLearned": "отметить изученным", "learned": "✓ изучено", "prepPlan": "План подготовки", "extraMaterials": "Доп. материалы", "extraNote": "Сторонние материалы и ссылки. Основная теория — во вкладке «Уроки» (мои конспекты).", "free": "free", "paid": "платн", "quiz": "Тест", "questions": "вопросов", "question": "Вопрос", "of": "из", "score": "счёт", "back": "← назад", "next": "далее →", "prev": "← пред", "nextShort": "след →", "flashcards": "Флешкарты", "tapToFlip": "нажми на карту, чтобы перевернуть", "examMode": "Режим экзамена", "examTipA": "Случайная выборка из банка (", "examTipB": " вопросов). Ответы без подсказок, разбор — в конце. Проходной ориентир: ", "source": "Источник", "wholeBank": "Весь банк", "myMistakes": "Только мои ошибки", "numQuestions": "Число вопросов", "allPrefix": "Все ", "timer": "Таймер", "perQ90": "90 с / вопрос", "noTimer": "Без таймера", "startExam": "Начать экзамен →", "history": "История попыток", "clear": "очистить", "locale": "ru-RU", "examRunTitle": "Экзамен", "answered": "отвечено", "finish": "Завершить", "result": "Результат", "totalLbl": "итог", "correctLbl": "верно", "passed": "СДАНО", "failed": "НЕ СДАНО", "threshold": "порог", "retake": "Пройти заново →", "review": "Разбор", "mistakesMarked": " · ошибки отмечены", "okMark": "✓ верно", "noAnswer": "— без ответа", "wrongMark": "✗ неверно"}, "en": {"kicker": "OT Security × Offensive — self-study", "appTitle": "GICSP × OSCP — Trainer", "appSub": "Theory lessons, cheat sheets, a question bank and flashcards. Progress is saved in your browser.", "globalProgress": "Overall progress (lessons + plan)", "foot": "Exam formats are as of the build date, December 2026; verify at giac.org / offsec.com. Questions are original, not from the real exam. Question banks grow in batches. The EN translation is rolling out track by track.", "tab_overview": "Overview", "tab_lessons": "Lessons", "tab_cheats": "Cheat sheets", "tab_quiz": "Quiz", "tab_exam": "Exam", "tab_cards": "Cards", "tab_roadmap": "Plan", "tab_resources": "Extra materials", "examFormat": "Exam format", "domainTextbook": "Domain textbook", "domainsBrief": "Domains (brief)", "reset": "reset", "fullNotes": "Full notes", "myNotes": "my notes", "remember": "Remember", "lessonSoon": "A detailed lesson on this domain is coming next. For now, see the Cheat sheets tab and the resources.", "markLearned": "mark as learned", "learned": "✓ learned", "prepPlan": "Preparation plan", "extraMaterials": "Extra materials", "extraNote": "Third-party materials and links. The core theory is in the Lessons tab (my notes).", "free": "free", "paid": "paid", "quiz": "Quiz", "questions": "questions", "question": "Question", "of": "of", "score": "score", "back": "← back", "next": "next →", "prev": "← prev", "nextShort": "next →", "flashcards": "Flashcards", "tapToFlip": "tap the card to flip", "examMode": "Exam mode", "examTipA": "A random selection from the bank (", "examTipB": " questions). No hints; review at the end. Pass guideline: ", "source": "Source", "wholeBank": "Whole bank", "myMistakes": "Only my mistakes", "numQuestions": "Number of questions", "allPrefix": "All ", "timer": "Timer", "perQ90": "90 s / question", "noTimer": "No timer", "startExam": "Start exam →", "history": "Attempt history", "clear": "clear", "locale": "en-GB", "examRunTitle": "Exam", "answered": "answered", "finish": "Finish", "result": "Result", "totalLbl": "total", "correctLbl": "correct", "passed": "PASSED", "failed": "FAILED", "threshold": "threshold", "retake": "Retake →", "review": "Review", "mistakesMarked": " · mistakes marked", "okMark": "✓ correct", "noAnswer": "— no answer", "wrongMark": "✗ wrong"}};
+function t(k){var d=UI[lang]||UI.ru;return (d[k]!==undefined)?d[k]:(UI.ru[k]!==undefined?UI.ru[k]:k);}
+function tr(o){return (o&&o[lang]!==undefined)?o[lang]:(o?o.ru:"");}
+function D(){if(lang==='en'&&DATA_EN[track])return Object.assign({},DATA[track],DATA_EN[track]);return DATA[track];}
+function notesFor(tk){if(lang==='en'&&NOTES_EN[tk])return NOTES_EN[tk];return (typeof NOTES!=='undefined'&&NOTES[tk])?NOTES[tk]:'';}
+const TMETA=[{"id": "gicsp", "tag": {"ru": "GIAC · defensive", "en": "GIAC · defensive"}, "h": {"ru": "GICSP", "en": "GICSP"}, "p": {"ru": "Industrial Cyber Security Professional. Безопасность АСУ ТП на всём жизненном цикле.", "en": "Industrial Cyber Security Professional. Securing ICS/SCADA across the full lifecycle."}, "mini": {"ru": "82 вопроса · 3 ч · 71% · open-book", "en": "82 questions · 3 h · 71% · open-book"}}, {"id": "oscp", "tag": {"ru": "OffSec · offensive", "en": "OffSec · offensive"}, "h": {"ru": "OSCP / OSCP+", "en": "OSCP / OSCP+"}, "p": {"ru": "Offensive Security Certified Professional. Практический пентест, 24-часовой экзамен.", "en": "Offensive Security Certified Professional. Hands-on pentest, 24-hour exam."}, "mini": {"ru": "100 баллов · 70 проходной · 23ч45м + отчёт", "en": "100 points · 70 to pass · 23h45m + report"}}, {"id": "ai", "tag": {"ru": "AI security · офенс/дефенс", "en": "AI security · offense/defense"}, "h": {"ru": "ИИ: офенс / дефенс", "en": "AI: offense / defense"}, "p": {"ru": "Атаки на LLM/ML-системы и их защита. OWASP LLM Top 10 и MITRE ATLAS.", "en": "Attacks on LLM/ML systems and their defense. OWASP LLM Top 10 and MITRE ATLAS."}, "mini": {"ru": "offense + defense · prompt injection · агенты", "en": "offense + defense · prompt injection · agents"}}, {"id": "bb", "tag": {"ru": "Bug Bounty · web", "en": "Bug Bounty · web"}, "h": {"ru": "Bug Bounty", "en": "Bug Bounty"}, "p": {"ru": "Охота за уязвимостями в авторизованных программах: recon, веб-баги, impact, отчёт.", "en": "Hunting vulnerabilities in authorized programs: recon, web bugs, impact, report."}, "mini": {"ru": "IDOR · access control · header injection · recon", "en": "IDOR · access control · header injection · recon"}}, {"id": "osed", "tag": {"ru": "OffSec · exploit dev", "en": "OffSec · exploit dev"}, "h": {"ru": "OSED", "en": "OSED"}, "p": {"ru": "Разработка эксплойтов под Windows: переполнения, SEH, ROP, обход DEP/ASLR.", "en": "Windows exploit development: overflows, SEH, ROP, DEP/ASLR bypass."}, "mini": {"ru": "x86 · WinDbg · shellcode · ROP", "en": "x86 · WinDbg · shellcode · ROP"}}, {"id": "osint", "tag": {"ru": "OSINT · recon", "en": "OSINT · recon"}, "h": {"ru": "OSINT", "en": "OSINT"}, "p": {"ru": "Разведка по открытым источникам: footprinting, dorking, инфраструктура, этика.", "en": "Open-source intelligence: footprinting, dorking, infrastructure, ethics."}, "mini": {"ru": "dorks · Shodan · метаданные · OPSEC", "en": "dorks · Shodan · metadata · OPSEC"}}, {"id": "purple", "tag": {"ru": "Purple Team · detect", "en": "Purple Team · detect"}, "h": {"ru": "Purple Team", "en": "Purple Team"}, "p": {"ru": "Red + Blue вместе: эмуляция TTP, инженерия детектов, измерение покрытия.", "en": "Red + Blue together: TTP emulation, detection engineering, coverage measurement."}, "mini": {"ru": "ATT&CK · Atomic · Sigma · Sysmon", "en": "ATT&CK · Atomic · Sigma · Sysmon"}}, {"id": "re", "tag": {"ru": "Reverse Eng · binary", "en": "Reverse Eng · binary"}, "h": {"ru": "Reverse Engineering", "en": "Reverse Engineering"}, "p": {"ru": "Разбор бинарей и малвари: static/dynamic, Ghidra, распаковка, mobile RE.", "en": "Binary and malware analysis: static/dynamic, Ghidra, unpacking, mobile RE."}, "mini": {"ru": "Ghidra · x64dbg · Frida · PE/ELF", "en": "Ghidra · x64dbg · Frida · PE/ELF"}}];
+function renderTracks(){var el=document.getElementById('tracks');if(!el)return;el.innerHTML=TMETA.map(function(m){return "<div class=\"track"+(m.id===track?" on":"")+"\" data-t=\""+m.id+"\" onclick=\"setTrack('"+m.id+"')\"><span class=\"pct\" id=\"pct-"+m.id+"\">"+trackPct(m.id)+"%</span><div class=\"tag\"><span class=\"dot\">●</span> "+esc(tr(m.tag))+"</div><h2>"+esc(tr(m.h))+"</h2><p>"+esc(tr(m.p))+"</p><div class=\"mini\">"+esc(tr(m.mini))+"</div></div>";}).join("");}
+function applyLang(){document.documentElement.lang=lang;var S=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v;};S('h-kicker',t('kicker'));S('h-title',t('appTitle'));S('h-sub',t('appSub'));S('h-barlabel',t('globalProgress'));S('h-foot',t('foot'));var lb=document.getElementById('langbtn');if(lb)lb.textContent=(lang==='ru'?'EN':'RU');}
+function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}applyLang();renderTracks();renderNav();render();refreshProgress();}
+function toggleLang(){setLang(lang==='ru'?'en':'ru');}
+
 const openLes={};const qstate={};const fcstate={};
 TRACKS.forEach(t=>{openLes[t]=new Set();qstate[t]={i:0,answered:{},score:0};fcstate[t]=0;});
 
@@ -1720,15 +1682,17 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function setTrack(t){clearExamTimer();track=t;tab="overview";document.body.className=t;
   document.querySelectorAll(".track").forEach(e=>e.classList.toggle("on",e.dataset.t===t));
   renderNav();render();}
-function renderNav(){document.getElementById("subnav").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="setTab('${k}')">${l}</button>`).join("");}
+function renderNav(){document.getElementById("subnav").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="setTab('${k}')">${t('tab_'+k)}</button>`).join("");}
 function setTab(k){tab=k;renderNav();render();}
 function toggleLesson(id){openLes[track].has(id)?openLes[track].delete(id):openLes[track].add(id);render();}
 
 function render(){
-  const d=DATA[track];const c=document.getElementById("content");let h="";
+  const d=D();const c=document.getElementById("content");let h="";
   if(tab==="overview"){
-    h+=`<div class="card"><h3><span class="ic">#</span>Формат экзамена</h3><div class="facts">`+d.facts.map(f=>`<div class="fact"><b>${f.b}</b><span>${f.s}</span></div>`).join("")+`</div></div>`;
-    if(track==="gicsp"){
+    h+=`<div class="card"><h3><span class="ic">#</span>${t('examFormat')}</h3><div class="facts">`+d.facts.map(f=>`<div class="fact"><b>${f.b}</b><span>${f.s}</span></div>`).join("")+`</div></div>`;
+    const _ov=(lang==='en'&&D().ov)?D().ov:null;
+    if(_ov){h+=_ov.map(c=>`<div class="card"><h3><span class="ic">!</span>${c.h}</h3><p class="tip">${c.p}</p></div>`).join("");}
+    else if(track==="gicsp"){
       h+=`<div class="card"><h3><span class="ic">!</span>Главный рычаг — индекс</h3><p class="tip">GICSP сдаётся с открытыми книгами. Выигрывает не тот, кто помнит, а тот, кто быстро находит. Собери таблицу <span class="kbd">термин → источник → страница</span>, распечатай материалы, подпиши закладки. После практ-теста поправь индекс там, где поиск занял больше 2 минут.</p></div>`;
       h+=`<div class="card"><h3><span class="ic">→</span>Как учиться по этому сайту</h3><p class="tip"><b>Уроки</b> — читаешь теорию по домену и жмёшь «изучено». <b>Шпаргалки</b> — плотные таблицы для повторения перед сном. <b>Тест</b> — 28 вопросов с разбором, гоняй до стабильных 80%+. <b>Карты</b> — быстрая проверка терминов. Прогресс считается по пройденным урокам и плану.</p></div>`;
     } else if(track==="oscp"){
@@ -1755,8 +1719,8 @@ function render(){
     }
   }
   else if(tab==="lessons"){
-    if(NOTES[track]){h+=`<div class="card"><h3><span class="ic">▣</span>Полный конспект<span style="margin-left:auto;font-size:11px;color:var(--dim);font-family:var(--mono)">мой конспект</span></h3><div class="notes-doc">`+NOTES[track]+`</div></div>`;}
-    h+=`<div class="card"><h3><span class="ic">#</span>${DATA[track].lessons[0].theory?"Учебник по доменам":"Домены (кратко)"}<button class="reset" onclick="resetCat('lessons')">сбросить</button></h3>`;
+    if(notesFor(track)){h+=`<div class="card"><h3><span class="ic">▣</span>${t('fullNotes')}<span style="margin-left:auto;font-size:11px;color:var(--dim);font-family:var(--mono)">${t('myNotes')}</span></h3><div class="notes-doc">`+notesFor(track)+`</div></div>`;}
+    h+=`<div class="card"><h3><span class="ic">#</span>${D().lessons[0].theory?t('domainTextbook'):t('domainsBrief')}<button class="reset" onclick="resetCat('lessons')">${t('reset')}</button></h3>`;
     d.lessons.forEach(l=>{
       const open=openLes[track].has(l.id),dn=done[l.id];
       h+=`<div class="lesson ${dn?'done':''}">
@@ -1766,11 +1730,11 @@ function render(){
         <div class="lbody ${open?'show':''}">`;
       if(l.theory){
         h+=l.theory;
-        if(l.cheat){h+=`<div class="cheatbox"><div class="ct">Запомнить</div>`+l.cheat.map(r=>`<div class="row"><b>${esc(r.k)}</b><span>${esc(r.v)}</span></div>`).join("")+`</div>`;}
+        if(l.cheat){h+=`<div class="cheatbox"><div class="ct">${t('remember')}</div>`+l.cheat.map(r=>`<div class="row"><b>${esc(r.k)}</b><span>${esc(r.v)}</span></div>`).join("")+`</div>`;}
       } else {
-        h+=`<p>${esc(l.d)}</p><div class="note">Подробный урок по этому домену — следующим заходом. Пока смотри вкладку «Шпаргалки» и ресурсы.</div>`;
+        h+=`<p>${esc(l.d)}</p><div class="note">${t('lessonSoon')}</div>`;
       }
-      h+=`<button class="markbtn" onclick="toggle('${l.id}')">${dn?'✓ изучено':'отметить изученным'}</button></div></div>`;
+      h+=`<button class="markbtn" onclick="toggle('${l.id}')">${dn?t('learned'):t('markLearned')}</button></div></div>`;
     });
     h+=`</div>`;
   }
@@ -1787,11 +1751,11 @@ function render(){
     });
   }
   else if(tab==="roadmap"){
-    h+=`<div class="card"><h3><span class="ic">#</span>План подготовки<button class="reset" onclick="resetCat('roadmap')">сбросить</button></h3>`+
+    h+=`<div class="card"><h3><span class="ic">#</span>${t('prepPlan')}<button class="reset" onclick="resetCat('roadmap')">${t('reset')}</button></h3>`+
       d.roadmap.map(w=>`<div class="week"><div class="wk">${esc(w.wk)}</div>`+w.items.map(i=>`<li class="check ${done[i.id]?'done':''}" onclick="toggle('${i.id}')"><div class="box">✓</div><div class="t"><b>${esc(i.t)}</b><span>${esc(i.d)}</span></div></li>`).join("")+`</div>`).join("")+`</div>`;
   }
   else if(tab==="resources"){
-    h+=`<div class="card"><h3><span class="ic">#</span>Доп. материалы</h3><p class="tip" style="margin:0 0 12px">Сторонние материалы и ссылки. Основная теория — во вкладке «Уроки» (мои конспекты).</p>`+d.resources.map(r=>`<div class="res"><div class="rtag ${r.tag}">${r.tag==='free'?'free':'платн'}</div><div><b><a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)}</a></b><p>${esc(r.d)}</p></div></div>`).join("")+`</div>`;
+    h+=`<div class="card"><h3><span class="ic">#</span>${t('extraMaterials')}</h3><p class="tip" style="margin:0 0 12px">${t('extraNote')}</p>`+d.resources.map(r=>`<div class="res"><div class="rtag ${r.tag}">${r.tag==='free'?t('free'):t('paid')}</div><div><b><a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)}</a></b><p>${esc(r.d)}</p></div></div>`).join("")+`</div>`;
   }
   else if(tab==="quiz"){h+=renderQuiz();}
   else if(tab==="exam"){h+=renderExam();}
@@ -1799,31 +1763,31 @@ function render(){
   c.innerHTML=h;
   if(tab==="exam"&&examState[track]&&examState[track].phase==="run"&&examState[track].timed&&examState[track].timeLeft>0){armExamTimer();}else{clearExamTimer();}
 }
-function resetCat(cat){const d=DATA[track];let ids=[];if(cat==="lessons")ids=d.lessons.map(x=>x.id);else d.roadmap.forEach(w=>w.items.forEach(i=>ids.push(i.id)));ids.forEach(id=>delete done[id]);store(done);render();refreshProgress();}
+function resetCat(cat){const d=D();let ids=[];if(cat==="lessons")ids=d.lessons.map(x=>x.id);else d.roadmap.forEach(w=>w.items.forEach(i=>ids.push(i.id)));ids.forEach(id=>delete done[id]);store(done);render();refreshProgress();}
 
 function renderQuiz(){
-  const d=DATA[track],st=qstate[track],n=d.quiz.length,item=d.quiz[st.i],picked=st.answered[st.i];
-  let h=`<div class="card"><h3><span class="ic">?</span>Тест · ${n} вопросов<button class="reset" onclick="resetQuiz()">сбросить</button></h3>
-    <div class="q"><div class="qhead">Вопрос ${st.i+1} из ${n}</div><div class="qtext">${esc(item.q)}</div>`;
+  const d=D(),st=qstate[track],n=d.quiz.length,item=d.quiz[st.i],picked=st.answered[st.i];
+  let h=`<div class="card"><h3><span class="ic">?</span>${t('quiz')} · ${n} ${t('questions')}<button class="reset" onclick="resetQuiz()">${t('reset')}</button></h3>
+    <div class="q"><div class="qhead">${t('question')} ${st.i+1} ${t('of')} ${n}</div><div class="qtext">${esc(item.q)}</div>`;
   item.o.forEach((o,idx)=>{let cls="opt";if(picked!==undefined){if(idx===item.a)cls+=" correct";else if(idx===picked)cls+=" wrong";}
     h+=`<button class="${cls}" ${picked!==undefined?'disabled':''} onclick="answer(${idx})">${esc(o)}</button>`;});
   h+=`<div class="expl ${picked!==undefined?'show':''}">${esc(item.e)}</div>
-    <div class="qnav"><button class="btn" ${st.i===0?'disabled':''} onclick="qmove(-1)">← назад</button>
-    <span class="score">счёт: ${st.score} / ${Object.keys(st.answered).length}</span>
-    <button class="btn" ${st.i===n-1?'disabled':''} onclick="qmove(1)">далее →</button></div></div>`;
+    <div class="qnav"><button class="btn" ${st.i===0?'disabled':''} onclick="qmove(-1)">${t('back')}</button>
+    <span class="score">${t('score')}: ${st.score} / ${Object.keys(st.answered).length}</span>
+    <button class="btn" ${st.i===n-1?'disabled':''} onclick="qmove(1)">${t('next')}</button></div></div>`;
   return h;
 }
-function answer(idx){const st=qstate[track];if(st.answered[st.i]!==undefined)return;st.answered[st.i]=idx;if(idx===DATA[track].quiz[st.i].a)st.score++;render();}
-function qmove(dir){const st=qstate[track];st.i=Math.max(0,Math.min(DATA[track].quiz.length-1,st.i+dir));render();}
+function answer(idx){const st=qstate[track];if(st.answered[st.i]!==undefined)return;st.answered[st.i]=idx;if(idx===D().quiz[st.i].a)st.score++;render();}
+function qmove(dir){const st=qstate[track];st.i=Math.max(0,Math.min(D().quiz.length-1,st.i+dir));render();}
 function resetQuiz(){qstate[track]={i:0,answered:{},score:0};render();}
 
-function renderCards(){const d=DATA[track],i=fcstate[track],card=d.cards[i];
-  return `<div class="card"><h3><span class="ic">▢</span>Флешкарты</h3>
-    <div class="fcmeta">${i+1} / ${d.cards.length} · нажми на карту, чтобы перевернуть</div>
+function renderCards(){const d=D(),i=fcstate[track],card=d.cards[i];
+  return `<div class="card"><h3><span class="ic">▢</span>${t('flashcards')}</h3>
+    <div class="fcmeta">${i+1} / ${d.cards.length} · ${t('tapToFlip')}</div>
     <div class="fc" id="fc" onclick="flip()"><div class="fcinner"><div class="fcface front">${esc(card.f)}</div><div class="fcface back">${esc(card.b)}</div></div></div>
-    <div class="qnav"><button class="btn" onclick="fcmove(-1)">← пред</button><button class="btn" onclick="fcmove(1)">след →</button></div></div>`;}
+    <div class="qnav"><button class="btn" onclick="fcmove(-1)">${t('prev')}</button><button class="btn" onclick="fcmove(1)">${t('nextShort')}</button></div></div>`;}
 function flip(){document.getElementById("fc").classList.toggle("flip");}
-function fcmove(dir){const d=DATA[track];fcstate[track]=(fcstate[track]+dir+d.cards.length)%d.cards.length;render();}
+function fcmove(dir){const d=D();fcstate[track]=(fcstate[track]+dir+d.cards.length)%d.cards.length;render();}
 
 /* ----- EXAM MODE ----- */
 const PASS={gicsp:71,oscp:70,ai:70,bb:70,osed:70,osint:70,purple:70,re:70};
@@ -1841,7 +1805,7 @@ function examClearHist(){exSave(histKey(),[]);render();}
 function initExam(){if(!examState[track])examState[track]={phase:"setup",count:20,timed:true,source:"all"};}
 function examSet(k,v){initExam();examState[track][k]=v;render();}
 function examStart(){
-  const d=DATA[track];const st=examState[track];
+  const d=D();const st=examState[track];
   const pool=(st.source==="wrong")?getWrong().filter(i=>i<d.quiz.length):d.quiz.map((_,i)=>i);
   if(pool.length===0)return;
   const count=Math.min(st.count,pool.length);
@@ -1853,7 +1817,7 @@ function examPick(idx){const st=examState[track];if(!st||st.phase!=="run")return
 function examNav(dir){const st=examState[track];st.i=Math.max(0,Math.min(st.order.length-1,st.i+dir));render();}
 function examFinish(){
   const st=examState[track];if(!st||st.phase!=="run")return;clearExamTimer();
-  const d=DATA[track];const wrong=new Set(getWrong());
+  const d=D();const wrong=new Set(getWrong());
   st.order.forEach((qi,pos)=>{if(st.answers[pos]===d.quiz[qi].a)wrong.delete(qi);else wrong.add(qi);});
   exSave(wrongKey(),Array.from(wrong));
   let c=0;st.order.forEach((qi,pos)=>{if(st.answers[pos]===d.quiz[qi].a)c++;});
@@ -1873,61 +1837,61 @@ function armExamTimer(){
     if(st.timeLeft<=0){clearExamTimer();examFinish();}
   },1000);
 }
-function examScore(){const d=DATA[track];const st=examState[track];let c=0;st.order.forEach((qi,pos)=>{if(st.answers[pos]===d.quiz[qi].a)c++;});return c;}
+function examScore(){const d=D();const st=examState[track];let c=0;st.order.forEach((qi,pos)=>{if(st.answers[pos]===d.quiz[qi].a)c++;});return c;}
 function renderExam(){
-  const d=DATA[track];initExam();const st=examState[track];const n=d.quiz.length;
+  const d=D();initExam();const st=examState[track];const n=d.quiz.length;
   if(st.phase==="setup"){
     const opts=[10,20,40,n].filter((v,i,a)=>v<=n&&a.indexOf(v)===i);
     const wrongN=getWrong().filter(i=>i<n).length;const hist=getHist();
-    let h=`<div class="card"><h3><span class="ic">⏱</span>Режим экзамена</h3>
-      <p class="tip">Случайная выборка из банка (${n} вопросов). Ответы без подсказок, разбор — в конце. Проходной ориентир: <b>${PASS[track]}%</b>.</p>
-      <div class="exlbl">Источник</div>
+    let h=`<div class="card"><h3><span class="ic">⏱</span>${t('examMode')}</h3>
+      <p class="tip">${t('examTipA')}${n}${t('examTipB')}<b>${PASS[track]}%</b>.</p>
+      <div class="exlbl">${t('source')}</div>
       <div class="exrow">
-        <button class="exbtn ${st.source!=='wrong'?'on':''}" onclick="examSet('source','all')">Весь банк</button>
-        <button class="exbtn ${st.source==='wrong'?'on':''}" ${wrongN===0?'disabled style="opacity:.4;cursor:default"':''} onclick="examSet('source','wrong')">Только мои ошибки (${wrongN})</button>
+        <button class="exbtn ${st.source!=='wrong'?'on':''}" onclick="examSet('source','all')">${t('wholeBank')}</button>
+        <button class="exbtn ${st.source==='wrong'?'on':''}" ${wrongN===0?'disabled style="opacity:.4;cursor:default"':''} onclick="examSet('source','wrong')">${t('myMistakes')} (${wrongN})</button>
       </div>
-      <div class="exlbl">Число вопросов</div>
-      <div class="exrow">`+opts.map(v=>`<button class="exbtn ${st.count===v?'on':''}" onclick="examSet('count',${v})">${v===n?'Все '+v:v}</button>`).join("")+`</div>
-      <div class="exlbl">Таймер</div>
+      <div class="exlbl">${t('numQuestions')}</div>
+      <div class="exrow">`+opts.map(v=>`<button class="exbtn ${st.count===v?'on':''}" onclick="examSet('count',${v})">${v===n?t('allPrefix')+v:v}</button>`).join("")+`</div>
+      <div class="exlbl">${t('timer')}</div>
       <div class="exrow">
-        <button class="exbtn ${st.timed?'on':''}" onclick="examSet('timed',true)">90 с / вопрос</button>
-        <button class="exbtn ${!st.timed?'on':''}" onclick="examSet('timed',false)">Без таймера</button>
+        <button class="exbtn ${st.timed?'on':''}" onclick="examSet('timed',true)">${t('perQ90')}</button>
+        <button class="exbtn ${!st.timed?'on':''}" onclick="examSet('timed',false)">${t('noTimer')}</button>
       </div>
-      <button class="btn" style="margin-top:18px" onclick="examStart()">Начать экзамен →</button></div>`;
+      <button class="btn" style="margin-top:18px" onclick="examStart()">${t('startExam')}</button></div>`;
     if(hist.length){
-      h+=`<div class="card"><h3><span class="ic">#</span>История попыток<button class="reset" onclick="examClearHist()">очистить</button></h3>`;
-      h+=hist.map(x=>{const dt=new Date(x.t).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});const pass=x.pct>=PASS[track];return `<div class="histrow"><span class="hdate">${dt}</span><span class="hbar"><i style="width:${x.pct}%;background:${pass?'var(--ok)':'var(--oscp)'}"></i></span><span class="hpct" style="color:${pass?'var(--ok)':'var(--oscp)'}">${x.pct}%</span><span class="hc">${x.c}/${x.n}</span></div>`;}).join("");
+      h+=`<div class="card"><h3><span class="ic">#</span>${t('history')}<button class="reset" onclick="examClearHist()">${t('clear')}</button></h3>`;
+      h+=hist.map(x=>{const dt=new Date(x.t).toLocaleString(t('locale'),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});const pass=x.pct>=PASS[track];return `<div class="histrow"><span class="hdate">${dt}</span><span class="hbar"><i style="width:${x.pct}%;background:${pass?'var(--ok)':'var(--oscp)'}"></i></span><span class="hpct" style="color:${pass?'var(--ok)':'var(--oscp)'}">${x.pct}%</span><span class="hc">${x.c}/${x.n}</span></div>`;}).join("");
       h+=`</div>`;
     }
     return h;
   }
   if(st.phase==="run"){
     const qi=st.order[st.i];const q=d.quiz[qi];const picked=st.answers[st.i];const answered=Object.keys(st.answers).length;
-    let h=`<div class="card"><h3><span class="ic">⏱</span>Экзамен · ${track.toUpperCase()}${st.timed?`<span class="clock" id="examclock">${fmtTime(Math.max(0,st.timeLeft))}</span>`:''}</h3>
-      <div class="q"><div class="qhead">Вопрос ${st.i+1} из ${st.order.length} · отвечено ${answered}</div><div class="qtext">${esc(q.q)}</div>`;
+    let h=`<div class="card"><h3><span class="ic">⏱</span>${t('examRunTitle')} · ${track.toUpperCase()}${st.timed?`<span class="clock" id="examclock">${fmtTime(Math.max(0,st.timeLeft))}</span>`:''}</h3>
+      <div class="q"><div class="qhead">${t('question')} ${st.i+1} ${t('of')} ${st.order.length} · ${t('answered')} ${answered}</div><div class="qtext">${esc(q.q)}</div>`;
     q.o.forEach((o,idx)=>{h+=`<button class="opt ${picked===idx?'sel':''}" onclick="examPick(${idx})">${esc(o)}</button>`;});
-    h+=`<div class="qnav"><button class="btn" ${st.i===0?'disabled':''} onclick="examNav(-1)">← назад</button>
-      <button class="btn" onclick="examFinish()">Завершить</button>
-      <button class="btn" ${st.i===st.order.length-1?'disabled':''} onclick="examNav(1)">далее →</button></div></div>`;
+    h+=`<div class="qnav"><button class="btn" ${st.i===0?'disabled':''} onclick="examNav(-1)">${t('back')}</button>
+      <button class="btn" onclick="examFinish()">${t('finish')}</button>
+      <button class="btn" ${st.i===st.order.length-1?'disabled':''} onclick="examNav(1)">${t('next')}</button></div></div>`;
     return h;
   }
   const correct=examScore();const total=st.order.length;const pct=Math.round(correct/total*100);const pass=pct>=PASS[track];
-  let h=`<div class="card"><h3><span class="ic">✓</span>Результат</h3>
-    <div class="facts"><div class="fact"><b>${pct}%</b><span>итог</span></div>
-      <div class="fact"><b>${correct}/${total}</b><span>верно</span></div>
-      <div class="fact"><b style="color:${pass?'var(--ok)':'var(--oscp)'}">${pass?'СДАНО':'НЕ СДАНО'}</b><span>порог ${PASS[track]}%</span></div></div>
-    <button class="btn" style="margin-top:14px" onclick="examReset()">Пройти заново →</button></div>`;
-  h+=`<div class="card"><h3><span class="ic">#</span>Разбор${correct<total?' · ошибки отмечены':''}</h3>`;
+  let h=`<div class="card"><h3><span class="ic">✓</span>${t('result')}</h3>
+    <div class="facts"><div class="fact"><b>${pct}%</b><span>${t('totalLbl')}</span></div>
+      <div class="fact"><b>${correct}/${total}</b><span>${t('correctLbl')}</span></div>
+      <div class="fact"><b style="color:${pass?'var(--ok)':'var(--oscp)'}">${pass?t('passed'):t('failed')}</b><span>${t('threshold')} ${PASS[track]}%</span></div></div>
+    <button class="btn" style="margin-top:14px" onclick="examReset()">${t('retake')}</button></div>`;
+  h+=`<div class="card"><h3><span class="ic">#</span>${t('review')}${correct<total?t('mistakesMarked'):''}</h3>`;
   st.order.forEach((qi,pos)=>{
     const q=d.quiz[qi];const picked=st.answers[pos];const ok=picked===q.a;
-    h+=`<div class="q" style="margin-bottom:18px"><div class="qhead" style="color:${ok?'var(--ok)':'var(--oscp)'}">${pos+1}. ${ok?'✓ верно':(picked===undefined?'— без ответа':'✗ неверно')} — ${esc(q.q)}</div>`;
+    h+=`<div class="q" style="margin-bottom:18px"><div class="qhead" style="color:${ok?'var(--ok)':'var(--oscp)'}">${pos+1}. ${ok?t('okMark'):(picked===undefined?t('noAnswer'):t('wrongMark'))} — ${esc(q.q)}</div>`;
     q.o.forEach((o,idx)=>{let cls="opt";if(idx===q.a)cls+=" correct";else if(idx===picked)cls+=" wrong";h+=`<button class="${cls}" disabled>${esc(o)}</button>`;});
     h+=`<div class="expl show">${esc(q.e)}</div></div>`;
   });
   return h+`</div>`;
 }
 
-setTrack("gicsp");refreshProgress();
+applyLang();renderTracks();setTrack("gicsp");refreshProgress();
 </script>
 </body>
 </html>
